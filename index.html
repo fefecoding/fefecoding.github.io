@@ -121,34 +121,90 @@
   .skill-card li:last-child{border-bottom:none;}
   .skill-card li span{color:var(--text);}
 
-  /* EXPERIENCE TIMELINE */
+  /* EXPERIENCE TIMELINE — accordion cards */
   .timeline{position:relative; padding-left:28px;}
   .timeline::before{
-    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line);
+    content:''; position:absolute; left:5px; top:14px; bottom:14px; width:1px; background:var(--line);
   }
-  .job{position:relative; padding-bottom:40px;}
-  .job:last-child{padding-bottom:0;}
-  .job::before{
-    content:''; position:absolute; left:-28px; top:5px; width:11px; height:11px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--teal);
+  .job-card{position:relative; margin-bottom:16px;}
+  .job-card:last-child{margin-bottom:0;}
+  .job-card::before{
+    content:''; position:absolute; left:-28px; top:22px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--teal); z-index:1;
   }
-  .job.current::before{background:var(--copper); border-color:var(--copper); box-shadow:0 0 0 4px var(--copper-dim);}
-  .job-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:baseline;}
-  .job-title{font-family:'Fraunces', serif; font-size:1.15rem; font-weight:500;}
-  .job-meta{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim);}
-  .job-org{color:var(--text-dim); font-size:14px; margin-top:2px; margin-bottom:14px;}
+  .job-card.current::before{background:var(--copper); border-color:var(--copper); box-shadow:0 0 0 4px var(--copper-dim);}
+
+  .job-trigger{
+    width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:18px 20px; cursor:pointer; font:inherit; color:inherit; transition:border-color .15s, background .15s;
+  }
+  .job-trigger:hover{border-color:var(--teal);}
+  .job-card.open .job-trigger{border-color:var(--teal); border-bottom-left-radius:0; border-bottom-right-radius:0;}
+  .job-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;}
+  .job-title-wrap{min-width:0;}
+  .job-title{font-family:'Fraunces', serif; font-size:1.1rem; font-weight:500;}
+  .job-org{color:var(--text-dim); font-size:13.5px; margin-top:3px;}
   .job-org .tag{color:var(--copper);}
+  .job-meta-wrap{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+  .job-meta{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim); white-space:nowrap;}
+  .chevron{
+    width:22px; height:22px; border:1px solid var(--line); border-radius:50%; display:flex; align-items:center;
+    justify-content:center; color:var(--teal); font-size:14px; transition:transform .3s ease, border-color .15s;
+    flex-shrink:0;
+  }
+  .job-card.open .chevron{transform:rotate(135deg); border-color:var(--teal);}
+
+  .job-panel{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .job-panel-inner{
+    background:var(--surface-alt); border:1px solid var(--line); border-top:none;
+    border-bottom-left-radius:8px; border-bottom-right-radius:8px; padding:6px 20px 20px;
+  }
   .job-group{margin-top:16px;}
   .job-group h4{
     font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
     color:var(--text-dim); margin-bottom:8px;
   }
-  .job ul{list-style:none; margin-bottom:4px;}
-  .job li{
+  .job-panel ul{list-style:none; margin-bottom:4px;}
+  .job-panel li{
     font-size:14.5px; padding:4px 0 4px 18px; position:relative; color:var(--text);
   }
-  .job li::before{
+  .job-panel li::before{
     content:'—'; position:absolute; left:0; color:var(--teal);
+  }
+
+  /* PORTFOLIO */
+  .portfolio-grid{display:grid; grid-template-columns:1fr; gap:16px;}
+  .proj-card{position:relative;}
+  .proj-trigger{
+    width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:20px 22px; cursor:pointer; font:inherit; color:inherit; transition:border-color .15s;
+  }
+  .proj-trigger:hover{border-color:var(--copper);}
+  .proj-card.open .proj-trigger{border-color:var(--copper); border-bottom-left-radius:0; border-bottom-right-radius:0;}
+  .proj-head{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:flex-start;}
+  .proj-title{font-family:'Fraunces', serif; font-size:1.15rem; font-weight:500;}
+  .proj-kicker{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--copper); margin-bottom:6px;
+  }
+  .proj-hook{color:var(--text-dim); font-size:14px; margin-top:8px; max-width:60ch;}
+  .proj-card .chevron{color:var(--copper);}
+  .proj-card.open .chevron{transform:rotate(135deg);}
+  .proj-panel{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .proj-panel-inner{
+    background:var(--surface-alt); border:1px solid var(--line); border-top:none;
+    border-bottom-left-radius:8px; border-bottom-right-radius:8px; padding:6px 22px 22px;
+  }
+  .proj-block{margin-top:16px;}
+  .proj-block h4{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--text-dim); margin-bottom:6px;
+  }
+  .proj-block p{font-size:14.5px; color:var(--text); max-width:68ch;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .tag-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; border:1px solid var(--line); border-radius:100px;
+    padding:5px 12px; color:var(--teal);
   }
 
   /* EDU / LANG */
@@ -266,98 +322,217 @@
 
   <section id="experience">
     <div class="sec-head"><span class="sec-num">03</span><h2>Experience</h2></div>
+    <p style="font-size:13px; color:var(--text-dim); margin-bottom:20px;">Click a role to expand the details.</p>
     <div class="timeline">
 
-      <div class="job current">
-        <div class="job-head">
-          <div class="job-title">Senior Analytics Engineer &amp; BI Consultant</div>
-          <div class="job-meta">Aug 2021 — Present</div>
-        </div>
-        <div class="job-org">Moët Hennessy <span class="tag">(external consultant, Micropole)</span></div>
-
-        <div class="job-group">
-          <h4>Business partnership &amp; use-case delivery</h4>
-          <ul>
-            <li>Technical referent for B2B Sales and Finance stakeholders across 33 markets, translating priorities into analytics use cases and owning delivery end to end</li>
-            <li>Challenged and refined business requirements with stakeholders for clarity, feasibility, and measurable value before build</li>
-            <li>Prioritized the BI backlog by business impact, coordinating with SAP, Salesforce, and Anaplan within a data-mesh operating model</li>
-          </ul>
-        </div>
-
-        <div class="job-group">
-          <h4>Analytics, KPIs &amp; insight</h4>
-          <ul>
-            <li>Delivered 13 Sales and Finance analytics applications (Qlik, Power BI) enabling self-service analytics for 600+ frequent users</li>
-            <li>Owned KPI logic and definitions, aligning stakeholders on a single source of metric truth across reporting layers and markets</li>
-            <li>Defined dataviz standards (UI/UX, semantic-layer consistency, dashboard best practices) to drive adoption and data literacy</li>
-            <li>Built scalable dimensional models (star/snowflake) underpinning governed, self-service reporting</li>
-          </ul>
-        </div>
-
-        <div class="job-group">
-          <h4>Data engineering</h4>
-          <ul>
-            <li>Led migration of the legacy sales data platform (Oracle, Datastage, TWS) to Google Cloud Platform, with hyper-care support post migration</li>
-            <li>Developed and maintained dbt models with unit and custom tests, orchestrated via Airflow/Composer</li>
-            <li>Automated BI refresh and deployment: Qlik reloads via custom Airflow operators, Git-based CI/CD for Power BI semantic models</li>
-            <li>Provisioned GCP infrastructure with Terraform and GitLab CI/CD; leveraged AI-assisted tools (Claude Code, Gemini) to accelerate delivery</li>
-          </ul>
-        </div>
-
-        <div class="job-group">
-          <h4>Leadership</h4>
-          <ul>
-            <li>Led BI-team initiatives: best practices, code review, backlog management, cross-functional collaboration</li>
-            <li>Mentored junior analysts and engineers; owned project delivery as referent for B2B Sales stakeholders</li>
-          </ul>
+      <div class="job-card current">
+        <button class="job-trigger" aria-expanded="false" aria-controls="job-panel-0" id="job-btn-0">
+          <div class="job-head">
+            <div class="job-title-wrap">
+              <div class="job-title">Senior Analytics Engineer &amp; BI Consultant</div>
+              <div class="job-org">Moët Hennessy <span class="tag">(external consultant, Micropole)</span></div>
+            </div>
+            <div class="job-meta-wrap">
+              <div class="job-meta">Aug 2021 — Present</div>
+              <span class="chevron" aria-hidden="true">+</span>
+            </div>
+          </div>
+        </button>
+        <div class="job-panel" id="job-panel-0" role="region" aria-labelledby="job-btn-0">
+          <div class="job-panel-inner">
+            <div class="job-group">
+              <h4>Business partnership &amp; use-case delivery</h4>
+              <ul>
+                <li>Technical referent for B2B Sales and Finance stakeholders across 33 markets, translating priorities into analytics use cases and owning delivery end to end</li>
+                <li>Challenged and refined business requirements with stakeholders for clarity, feasibility, and measurable value before build</li>
+                <li>Prioritized the BI backlog by business impact, coordinating with SAP, Salesforce, and Anaplan within a data-mesh operating model</li>
+              </ul>
+            </div>
+            <div class="job-group">
+              <h4>Analytics, KPIs &amp; insight</h4>
+              <ul>
+                <li>Delivered 13 Sales and Finance analytics applications (Qlik, Power BI) enabling self-service analytics for 600+ frequent users</li>
+                <li>Owned KPI logic and definitions, aligning stakeholders on a single source of metric truth across reporting layers and markets</li>
+                <li>Defined dataviz standards (UI/UX, semantic-layer consistency, dashboard best practices) to drive adoption and data literacy</li>
+                <li>Built scalable dimensional models (star/snowflake) underpinning governed, self-service reporting</li>
+              </ul>
+            </div>
+            <div class="job-group">
+              <h4>Data engineering</h4>
+              <ul>
+                <li>Led migration of the legacy sales data platform (Oracle, Datastage, TWS) to Google Cloud Platform, with hyper-care support post migration</li>
+                <li>Developed and maintained dbt models with unit and custom tests, orchestrated via Airflow/Composer</li>
+                <li>Automated BI refresh and deployment: Qlik reloads via custom Airflow operators, Git-based CI/CD for Power BI semantic models</li>
+                <li>Provisioned GCP infrastructure with Terraform and GitLab CI/CD; leveraged AI-assisted tools (Claude Code, Gemini) to accelerate delivery</li>
+              </ul>
+            </div>
+            <div class="job-group">
+              <h4>Leadership</h4>
+              <ul>
+                <li>Led BI-team initiatives: best practices, code review, backlog management, cross-functional collaboration</li>
+                <li>Mentored junior analysts and engineers; owned project delivery as referent for B2B Sales stakeholders</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="job">
-        <div class="job-head">
-          <div class="job-title">Business Intelligence Consultant</div>
-          <div class="job-meta">Jan 2020 — Jul 2021</div>
+      <div class="job-card">
+        <button class="job-trigger" aria-expanded="false" aria-controls="job-panel-1" id="job-btn-1">
+          <div class="job-head">
+            <div class="job-title-wrap">
+              <div class="job-title">Business Intelligence Consultant</div>
+              <div class="job-org">Sephora <span class="tag">(external consultant, Micropole)</span></div>
+            </div>
+            <div class="job-meta-wrap">
+              <div class="job-meta">Jan 2020 — Jul 2021</div>
+              <span class="chevron" aria-hidden="true">+</span>
+            </div>
+          </div>
+        </button>
+        <div class="job-panel" id="job-panel-1" role="region" aria-labelledby="job-btn-1">
+          <div class="job-panel-inner">
+            <ul>
+              <li>Partnered with the Commercial Enablement team to define KPIs for e-business and deliver Qlik dashboards adopted by 100+ end users</li>
+              <li>Re-modeled existing applications (star schema, incremental load), cutting time-to-insight by 40%</li>
+              <li>Maintained documentation and post-production support, ensuring KPI traceability, data-quality monitoring, and adoption</li>
+            </ul>
+          </div>
         </div>
-        <div class="job-org">Sephora <span class="tag">(external consultant, Micropole)</span></div>
-        <ul>
-          <li>Partnered with the Commercial Enablement team to define KPIs for e-business and deliver Qlik dashboards adopted by 100+ end users</li>
-          <li>Re-modeled existing applications (star schema, incremental load), cutting time-to-insight by 40%</li>
-          <li>Maintained documentation and post-production support, ensuring KPI traceability, data-quality monitoring, and adoption</li>
-        </ul>
       </div>
 
-      <div class="job">
-        <div class="job-head">
-          <div class="job-title">Data Analyst</div>
-          <div class="job-meta">Sep 2018 — Sep 2019</div>
+      <div class="job-card">
+        <button class="job-trigger" aria-expanded="false" aria-controls="job-panel-2" id="job-btn-2">
+          <div class="job-head">
+            <div class="job-title-wrap">
+              <div class="job-title">Data Analyst</div>
+              <div class="job-org">Socotec Group</div>
+            </div>
+            <div class="job-meta-wrap">
+              <div class="job-meta">Sep 2018 — Sep 2019</div>
+              <span class="chevron" aria-hidden="true">+</span>
+            </div>
+          </div>
+        </button>
+        <div class="job-panel" id="job-panel-2" role="region" aria-labelledby="job-btn-2">
+          <div class="job-panel-inner">
+            <ul>
+              <li>Delivered 8 Power BI applications from Excel reports, surfacing insight into B2B purchasing patterns, bid analysis, and workforce metrics</li>
+              <li>Led user enablement and change management, achieving 60% adoption of sales-tracking tools within Q1 2019</li>
+              <li>Built automated ETL pipelines (T-SQL, stored procedures, scheduling, exception handling) for reliable dashboard delivery</li>
+              <li>Ran ad-hoc Python analyses (pandas, NumPy, matplotlib) to optimize supplier performance and procurement workflows</li>
+            </ul>
+          </div>
         </div>
-        <div class="job-org">Socotec Group</div>
-        <ul>
-          <li>Delivered 8 Power BI applications from Excel reports, surfacing insight into B2B purchasing patterns, bid analysis, and workforce metrics</li>
-          <li>Led user enablement and change management, achieving 60% adoption of sales-tracking tools within Q1 2019</li>
-          <li>Built automated ETL pipelines (T-SQL, stored procedures, scheduling, exception handling) for reliable dashboard delivery</li>
-          <li>Ran ad-hoc Python analyses (pandas, NumPy, matplotlib) to optimize supplier performance and procurement workflows</li>
-        </ul>
       </div>
 
-      <div class="job">
-        <div class="job-head">
-          <div class="job-title">Business Analyst</div>
-          <div class="job-meta">Jan 2016 — Aug 2017</div>
+      <div class="job-card">
+        <button class="job-trigger" aria-expanded="false" aria-controls="job-panel-3" id="job-btn-3">
+          <div class="job-head">
+            <div class="job-title-wrap">
+              <div class="job-title">Business Analyst</div>
+              <div class="job-org">Structured Business Group</div>
+            </div>
+            <div class="job-meta-wrap">
+              <div class="job-meta">Jan 2016 — Aug 2017</div>
+              <span class="chevron" aria-hidden="true">+</span>
+            </div>
+          </div>
+        </button>
+        <div class="job-panel" id="job-panel-3" role="region" aria-labelledby="job-btn-3">
+          <div class="job-panel-inner">
+            <ul>
+              <li>Built SQL data models (Oracle) and interactive Power BI dashboards for sales and finance reporting</li>
+              <li>Automated 20+ month-end reports (SQL, Python), reducing the financial close cycle by 30%</li>
+              <li>Performed time-series analysis to build demand-forecasting models with what-if scenario simulation</li>
+            </ul>
+          </div>
         </div>
-        <div class="job-org">Structured Business Group</div>
-        <ul>
-          <li>Built SQL data models (Oracle) and interactive Power BI dashboards for sales and finance reporting</li>
-          <li>Automated 20+ month-end reports (SQL, Python), reducing the financial close cycle by 30%</li>
-          <li>Performed time-series analysis to build demand-forecasting models with what-if scenario simulation</li>
-        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Portfolio</h2></div>
+    <p style="font-size:13px; color:var(--text-dim); margin-bottom:20px;">Click a project to see the case study.</p>
+    <div class="portfolio-grid">
+
+      <div class="proj-card">
+        <button class="proj-trigger" aria-expanded="false" aria-controls="proj-panel-0" id="proj-btn-0">
+          <div class="proj-kicker">Data Engineering · Equity-based collaboration</div>
+          <div class="proj-head">
+            <div>
+              <div class="proj-title">Brain-Life — EEG/fNIRS Biosignal Pipeline</div>
+              <div class="proj-hook">Built the data pipeline turning raw biosignal recordings into analysis-ready datasets for a research team.</div>
+            </div>
+            <span class="chevron" aria-hidden="true">+</span>
+          </div>
+        </button>
+        <div class="proj-panel" id="proj-panel-0" role="region" aria-labelledby="proj-btn-0">
+          <div class="proj-panel-inner">
+            <div class="proj-block">
+              <h4>Problem</h4>
+              <p>EEG/fNIRS device exports arrived as raw signal files with no repeatable, documented path into a queryable warehouse for analysis.</p>
+            </div>
+            <div class="proj-block">
+              <h4>Approach</h4>
+              <p>Designed and simplified the pipeline architecture, orchestrating ingestion and processing with Airflow and landing structured data in Google Cloud Storage and BigQuery.</p>
+            </div>
+            <div class="proj-block">
+              <h4>Outcome</h4>
+              <p>Delivered clear architecture documentation — written in Vietnamese for the team's Confluence — so the pipeline could be maintained and extended beyond the initial build.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag-chip">Airflow</span>
+              <span class="tag-chip">Google Cloud Storage</span>
+              <span class="tag-chip">BigQuery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <button class="proj-trigger" aria-expanded="false" aria-controls="proj-panel-1" id="proj-btn-1">
+          <div class="proj-kicker">Data Engineering · Moët Hennessy</div>
+          <div class="proj-head">
+            <div>
+              <div class="proj-title">Oracle → GCP Sales Data Migration</div>
+              <div class="proj-hook">Migrated a legacy sales &amp; finance platform off Oracle without breaking dashboards live across 33 markets.</div>
+            </div>
+            <span class="chevron" aria-hidden="true">+</span>
+          </div>
+        </button>
+        <div class="proj-panel" id="proj-panel-1" role="region" aria-labelledby="proj-btn-1">
+          <div class="proj-panel-inner">
+            <div class="proj-block">
+              <h4>Problem</h4>
+              <p>Sales and finance reporting ran on a legacy Oracle/Qlik stack, scheduled via Datastage/TWS, that needed to move to GCP without disrupting active Qlik and Power BI dashboards used across 33 markets.</p>
+            </div>
+            <div class="proj-block">
+              <h4>Approach</h4>
+              <p>Built detailed field-level mapping workbooks across core tables (customer, hierarchy, product, sell-in/sell-out), standardizing recurring patterns like <code>_ID → _CD</code> renaming, dropping legacy <code>LANG_CD</code> fields, and introducing <code>is_deleted</code> filters. Cross-checked mappings against source SAP tables (KNVV, KNVH), restructured a key BigQuery sales-orders query into a UNION ALL pattern to isolate company-code-specific date logic, and converted legacy Qlik dimension scripts into BigQuery SQL — catching and fixing bugs along the way. Resolved Airflow DAG timezone scheduling (UTC vs. Europe/Paris) to keep loads aligned with business hours.</p>
+            </div>
+            <div class="proj-block">
+              <h4>Outcome</h4>
+              <p>Migrated 100% of the legacy platform to Google Cloud Platform, with hyper-care support post-migration keeping the transition invisible to report users.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag-chip">BigQuery</span>
+              <span class="tag-chip">dbt</span>
+              <span class="tag-chip">Airflow</span>
+              <span class="tag-chip">SAP</span>
+              <span class="tag-chip">Qlik</span>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
   </section>
 
   <section id="edu-lang">
-    <div class="sec-head"><span class="sec-num">04</span><h2>Education &amp; Languages</h2></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Education &amp; Languages</h2></div>
     <div class="two-col">
       <div>
         <div class="edu-item">
@@ -382,5 +557,40 @@
   </footer>
 
 </div>
+
+<script>
+  function setupAccordion(triggerSelector, cardClass) {
+    document.querySelectorAll(triggerSelector).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.' + cardClass);
+        var panel = btn.nextElementSibling;
+        var isOpen = card.classList.contains('open');
+
+        if (isOpen) {
+          panel.style.maxHeight = panel.scrollHeight + 'px'; // lock current height first
+          requestAnimationFrame(function () {
+            panel.style.maxHeight = '0px';
+          });
+          card.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        } else {
+          card.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+    });
+  }
+
+  setupAccordion('.job-trigger', 'job-card');
+  setupAccordion('.proj-trigger', 'proj-card');
+
+  // keep open panels sized correctly if fonts/layout shift on load or resize
+  window.addEventListener('resize', function () {
+    document.querySelectorAll('.job-card.open .job-panel, .proj-card.open .proj-panel').forEach(function (panel) {
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    });
+  });
+</script>
 </body>
 </html>
