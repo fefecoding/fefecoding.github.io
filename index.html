@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nam Mai Tran — Data &amp; Analytics Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D1220;
+    --surface: #141B2E;
+    --surface-alt: #182142;
+    --line: #2A3557;
+    --text: #E9ECF3;
+    --text-dim: #8B93A8;
+    --copper: #E2A34C;
+    --teal: #4FC1B5;
+    --teal-dim: rgba(79,193,181,0.14);
+    --copper-dim: rgba(226,163,76,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--copper); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* background grid texture */
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1; opacity:0.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, black 0%, transparent 75%);
+            mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, black 0%, transparent 75%);
+  }
+
+  /* HERO */
+  header.hero{padding:72px 0 24px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--teal); display:inline-block;}
+  h1{
+    font-family:'Fraunces', serif; font-weight:500; font-optical-sizing:auto;
+    font-size:clamp(2.4rem, 6vw, 3.6rem); line-height:1.05; letter-spacing:-0.01em;
+  }
+  .role-line{
+    font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--text-dim);
+    margin-top:14px; letter-spacing:0.01em;
+  }
+  .role-line span{color:var(--text);}
+  .tagline{
+    max-width:58ch; margin-top:22px; font-size:1.05rem; color:var(--text-dim);
+  }
+  .tagline strong{color:var(--text); font-weight:600;}
+
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;
+  }
+  .pill{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    border:1px solid var(--line); border-radius:100px; padding:8px 16px;
+    color:var(--text); background:var(--surface); transition:border-color .15s, transform .15s;
+  }
+  .pill:hover{border-color:var(--teal); transform:translateY(-1px); text-decoration:none;}
+
+  /* LINEAGE DIAGRAM */
+  .lineage-wrap{margin:52px 0 20px; overflow-x:auto;}
+  .lineage-caption{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim);
+    text-align:center; margin-top:10px; letter-spacing:0.04em;
+  }
+  svg.lineage{display:block; width:100%; height:auto; min-width:640px;}
+  .node-box{fill:var(--surface); stroke:var(--line); stroke-width:1.2;}
+  .node-box.final{fill:var(--copper-dim); stroke:var(--copper);}
+  .node-label{font-family:'IBM Plex Mono', monospace; font-size:12px; fill:var(--text);}
+  .node-label.final{fill:var(--copper); font-weight:500;}
+  .node-sub{font-family:'Inter', sans-serif; font-size:10.5px; fill:var(--text-dim);}
+  .edge{stroke:var(--teal); stroke-width:1.5; fill:none; opacity:0.55;}
+  .edge-flow{stroke:var(--teal); stroke-width:2; fill:none; stroke-dasharray:6 10; stroke-linecap:round;}
+  @media (prefers-reduced-motion: no-preference){
+    .edge-flow{animation: dashmove 1.6s linear infinite;}
+  }
+  @keyframes dashmove{ to { stroke-dashoffset:-16; } }
+
+  /* SECTIONS */
+  section{padding:56px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:28px;}
+  .sec-num{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--copper);}
+  h2{font-family:'Fraunces', serif; font-weight:500; font-size:1.5rem;}
+
+  .profile-text{max-width:68ch; font-size:1.02rem; color:var(--text);}
+  .profile-text .accent{color:var(--copper); font-weight:600;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;}
+  @media (max-width:760px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-card{border:1px solid var(--line); border-radius:6px; padding:22px; background:var(--surface);}
+  .skill-card h3{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:14px;
+  }
+  .skill-card ul{list-style:none;}
+  .skill-card li{
+    font-size:14px; color:var(--text-dim); padding:5px 0; border-bottom:1px dashed var(--line);
+  }
+  .skill-card li:last-child{border-bottom:none;}
+  .skill-card li span{color:var(--text);}
+
+  /* EXPERIENCE TIMELINE */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line);
+  }
+  .job{position:relative; padding-bottom:40px;}
+  .job:last-child{padding-bottom:0;}
+  .job::before{
+    content:''; position:absolute; left:-28px; top:5px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--teal);
+  }
+  .job.current::before{background:var(--copper); border-color:var(--copper); box-shadow:0 0 0 4px var(--copper-dim);}
+  .job-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:baseline;}
+  .job-title{font-family:'Fraunces', serif; font-size:1.15rem; font-weight:500;}
+  .job-meta{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim);}
+  .job-org{color:var(--text-dim); font-size:14px; margin-top:2px; margin-bottom:14px;}
+  .job-org .tag{color:var(--copper);}
+  .job-group{margin-top:16px;}
+  .job-group h4{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--text-dim); margin-bottom:8px;
+  }
+  .job ul{list-style:none; margin-bottom:4px;}
+  .job li{
+    font-size:14.5px; padding:4px 0 4px 18px; position:relative; color:var(--text);
+  }
+  .job li::before{
+    content:'—'; position:absolute; left:0; color:var(--teal);
+  }
+
+  /* EDU / LANG */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media (max-width:700px){ .two-col{grid-template-columns:1fr;} }
+  .edu-item{margin-bottom:18px;}
+  .edu-item .deg{font-family:'Fraunces', serif; font-size:1.02rem;}
+  .edu-item .school{font-size:13.5px; color:var(--text-dim); font-family:'IBM Plex Mono', monospace; margin-top:2px;}
+  .lang-item{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px dashed var(--line); font-size:14.5px;}
+  .lang-item:last-child{border-bottom:none;}
+  .lang-item .level{color:var(--text-dim); font-family:'IBM Plex Mono', monospace; font-size:12px;}
+
+  footer{padding:48px 0 72px; text-align:center;}
+  footer p{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-dim);}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Île-de-France, France</div>
+    <h1>Nam Mai Tran</h1>
+    <div class="role-line">Data Engineer <span>·</span> Analytics Engineer <span>·</span> Full-Stack Data Analyst</div>
+    <p class="tagline">6+ years turning fragmented data into <strong>governed, adopted analytics products</strong> — from BigQuery/dbt pipelines to the KPIs executives actually trust. An engineer who owns requirements and adoption, not just SQL.</p>
+    <div class="contact-row">
+      <a class="pill" href="mailto:trannammai.fr@gmail.com">trannammai.fr@gmail.com</a>
+      <a class="pill" href="tel:+33616442551">+33 6 16 44 25 51</a>
+      <a class="pill" href="https://linkedin.com/in/trannammai" target="_blank" rel="noopener">linkedin.com/in/trannammai</a>
+      <a class="pill" href="https://github.com/fefecoding" target="_blank" rel="noopener">github.com/fefecoding</a>
+    </div>
+
+    <div class="lineage-wrap">
+      <svg class="lineage" viewBox="0 0 900 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data lineage from raw data to business decision">
+        <!-- edges -->
+        <path class="edge" d="M120,65 H210"/>
+        <path class="edge-flow" d="M120,65 H210"/>
+        <path class="edge" d="M320,65 H410"/>
+        <path class="edge-flow" d="M320,65 H410" style="animation-delay:.3s"/>
+        <path class="edge" d="M520,65 H610"/>
+        <path class="edge-flow" d="M520,65 H610" style="animation-delay:.6s"/>
+        <path class="edge" d="M720,65 H790"/>
+        <path class="edge-flow" d="M720,65 H790" style="animation-delay:.9s"/>
+
+        <!-- node 1 -->
+        <rect class="node-box" x="10" y="35" width="110" height="60" rx="6"/>
+        <text class="node-label" x="65" y="60" text-anchor="middle">Raw data</text>
+        <text class="node-sub" x="65" y="76" text-anchor="middle">SAP · Salesforce</text>
+
+        <!-- node 2 -->
+        <rect class="node-box" x="210" y="35" width="110" height="60" rx="6"/>
+        <text class="node-label" x="265" y="60" text-anchor="middle">Transform</text>
+        <text class="node-sub" x="265" y="76" text-anchor="middle">dbt · Airflow</text>
+
+        <!-- node 3 -->
+        <rect class="node-box" x="410" y="35" width="110" height="60" rx="6"/>
+        <text class="node-label" x="465" y="60" text-anchor="middle">Model</text>
+        <text class="node-sub" x="465" y="76" text-anchor="middle">Star schema</text>
+
+        <!-- node 4 -->
+        <rect class="node-box" x="610" y="35" width="110" height="60" rx="6"/>
+        <text class="node-label" x="665" y="60" text-anchor="middle">Dashboard</text>
+        <text class="node-sub" x="665" y="76" text-anchor="middle">Qlik · Power BI</text>
+
+        <!-- node 5 : final -->
+        <rect class="node-box final" x="790" y="30" width="100" height="70" rx="6"/>
+        <text class="node-label final" x="840" y="58" text-anchor="middle">Business</text>
+        <text class="node-label final" x="840" y="74" text-anchor="middle">decision</text>
+      </svg>
+      <p class="lineage-caption">/// where the pipeline is supposed to end</p>
+    </div>
+  </header>
+
+  <section id="profile">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Profile</h2></div>
+    <p class="profile-text">I take <span class="accent">end-to-end ownership</span> of data products — from ingestion and transformation to visualization and adoption. Depending on the context, I operate as a data analyst with strong engineering capabilities, or as a data engineer with a deep understanding of business domains, KPIs, and user adoption. I'm the interface between business teams and data functions: challenging requirements, prioritizing by impact, standardizing KPIs, and driving adoption of self-service analytics.</p>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Data Engineering</h3>
+        <ul>
+          <li><span>SQL</span> · Python · R</li>
+          <li><span>BigQuery</span> · Snowflake</li>
+          <li>Cloud Storage · Composer</li>
+          <li><span>dbt</span> · Apache Airflow</li>
+          <li>Terraform · GitLab CI/CD</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Analytics &amp; BI</h3>
+        <ul>
+          <li><span>Power BI</span> · Qlik</li>
+          <li>Data &amp; semantic modeling</li>
+          <li>Dashboard UX &amp; design standards</li>
+          <li>Data quality, testing &amp; docs</li>
+          <li>KPI standardization &amp; governance</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Business &amp; Leadership</h3>
+        <ul>
+          <li>Use-case framing &amp; delivery</li>
+          <li>Prioritization by business impact</li>
+          <li>Change management &amp; adoption</li>
+          <li><span>Technical leadership</span> · mentoring</li>
+          <li>Agile / Scrum</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Experience</h2></div>
+    <div class="timeline">
+
+      <div class="job current">
+        <div class="job-head">
+          <div class="job-title">Senior Analytics Engineer &amp; BI Consultant</div>
+          <div class="job-meta">Aug 2021 — Present</div>
+        </div>
+        <div class="job-org">Moët Hennessy <span class="tag">(external consultant, Micropole)</span></div>
+
+        <div class="job-group">
+          <h4>Business partnership &amp; use-case delivery</h4>
+          <ul>
+            <li>Technical referent for B2B Sales and Finance stakeholders across 33 markets, translating priorities into analytics use cases and owning delivery end to end</li>
+            <li>Challenged and refined business requirements with stakeholders for clarity, feasibility, and measurable value before build</li>
+            <li>Prioritized the BI backlog by business impact, coordinating with SAP, Salesforce, and Anaplan within a data-mesh operating model</li>
+          </ul>
+        </div>
+
+        <div class="job-group">
+          <h4>Analytics, KPIs &amp; insight</h4>
+          <ul>
+            <li>Delivered 13 Sales and Finance analytics applications (Qlik, Power BI) enabling self-service analytics for 600+ frequent users</li>
+            <li>Owned KPI logic and definitions, aligning stakeholders on a single source of metric truth across reporting layers and markets</li>
+            <li>Defined dataviz standards (UI/UX, semantic-layer consistency, dashboard best practices) to drive adoption and data literacy</li>
+            <li>Built scalable dimensional models (star/snowflake) underpinning governed, self-service reporting</li>
+          </ul>
+        </div>
+
+        <div class="job-group">
+          <h4>Data engineering</h4>
+          <ul>
+            <li>Led migration of the legacy sales data platform (Oracle, Datastage, TWS) to Google Cloud Platform, with hyper-care support post migration</li>
+            <li>Developed and maintained dbt models with unit and custom tests, orchestrated via Airflow/Composer</li>
+            <li>Automated BI refresh and deployment: Qlik reloads via custom Airflow operators, Git-based CI/CD for Power BI semantic models</li>
+            <li>Provisioned GCP infrastructure with Terraform and GitLab CI/CD; leveraged AI-assisted tools (Claude Code, Gemini) to accelerate delivery</li>
+          </ul>
+        </div>
+
+        <div class="job-group">
+          <h4>Leadership</h4>
+          <ul>
+            <li>Led BI-team initiatives: best practices, code review, backlog management, cross-functional collaboration</li>
+            <li>Mentored junior analysts and engineers; owned project delivery as referent for B2B Sales stakeholders</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Business Intelligence Consultant</div>
+          <div class="job-meta">Jan 2020 — Jul 2021</div>
+        </div>
+        <div class="job-org">Sephora <span class="tag">(external consultant, Micropole)</span></div>
+        <ul>
+          <li>Partnered with the Commercial Enablement team to define KPIs for e-business and deliver Qlik dashboards adopted by 100+ end users</li>
+          <li>Re-modeled existing applications (star schema, incremental load), cutting time-to-insight by 40%</li>
+          <li>Maintained documentation and post-production support, ensuring KPI traceability, data-quality monitoring, and adoption</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Data Analyst</div>
+          <div class="job-meta">Sep 2018 — Sep 2019</div>
+        </div>
+        <div class="job-org">Socotec Group</div>
+        <ul>
+          <li>Delivered 8 Power BI applications from Excel reports, surfacing insight into B2B purchasing patterns, bid analysis, and workforce metrics</li>
+          <li>Led user enablement and change management, achieving 60% adoption of sales-tracking tools within Q1 2019</li>
+          <li>Built automated ETL pipelines (T-SQL, stored procedures, scheduling, exception handling) for reliable dashboard delivery</li>
+          <li>Ran ad-hoc Python analyses (pandas, NumPy, matplotlib) to optimize supplier performance and procurement workflows</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Business Analyst</div>
+          <div class="job-meta">Jan 2016 — Aug 2017</div>
+        </div>
+        <div class="job-org">Structured Business Group</div>
+        <ul>
+          <li>Built SQL data models (Oracle) and interactive Power BI dashboards for sales and finance reporting</li>
+          <li>Automated 20+ month-end reports (SQL, Python), reducing the financial close cycle by 30%</li>
+          <li>Performed time-series analysis to build demand-forecasting models with what-if scenario simulation</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="edu-lang">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Education &amp; Languages</h2></div>
+    <div class="two-col">
+      <div>
+        <div class="edu-item">
+          <div class="deg">Master's Degree, Statistics &amp; Econometrics</div>
+          <div class="school">Toulouse School of Economics · 2017 – 2019</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">Bachelor's Degree, Economics</div>
+          <div class="school">Vietnam National University · 2012 – 2015</div>
+        </div>
+      </div>
+      <div>
+        <div class="lang-item"><span>English</span><span class="level">Fluent — Bilingual</span></div>
+        <div class="lang-item"><span>Vietnamese</span><span class="level">Fluent — Bilingual</span></div>
+        <div class="lang-item"><span>French</span><span class="level">C1 — Professional</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Nam Mai Tran — trannammai.fr@gmail.com — Île-de-France, France</p>
+  </footer>
+
+</div>
+</body>
+</html>
