@@ -207,6 +207,29 @@
     padding:5px 12px; color:var(--teal);
   }
 
+  /* CERTIFICATIONS */
+  .cert-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;}
+  @media (max-width:700px){ .cert-grid{grid-template-columns:1fr;} }
+  .cert-card{
+    display:flex; gap:16px; align-items:flex-start; border:1px solid var(--line); border-radius:8px;
+    padding:18px 20px; background:var(--surface); transition:border-color .15s, transform .15s;
+  }
+  .cert-card:hover{border-color:var(--copper); transform:translateY(-1px);}
+  .cert-badge{
+    flex-shrink:0; width:38px; height:38px; border-radius:50%; border:1.5px solid var(--copper);
+    display:flex; align-items:center; justify-content:center; color:var(--copper);
+  }
+  .cert-body{min-width:0;}
+  .cert-issuer{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:4px;
+  }
+  .cert-title{font-family:'Fraunces', serif; font-size:1.02rem; font-weight:500; line-height:1.3;}
+  .cert-link{
+    display:inline-block; margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--copper);
+  }
+  .cert-link:hover{text-decoration:underline;}
+
   /* EDU / LANG */
   .two-col{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
   @media (max-width:700px){ .two-col{grid-template-columns:1fr;} }
@@ -531,8 +554,59 @@
     </div>
   </section>
 
+  <section id="certifications">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Certifications</h2></div>
+    <div class="cert-grid">
+
+      <a class="cert-card" href="https://www.credly.com/badges/fb6cc27b-6c29-4365-95f7-f40f1ac1a35e" target="_blank" rel="noopener">
+        <div class="cert-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">Astronomer</div>
+          <div class="cert-title">Certification for Apache Airflow 2 Fundamentals</div>
+          <span class="cert-link">View credential →</span>
+        </div>
+      </a>
+
+      <a class="cert-card" href="https://www.credly.com/badges/5f5f6b68-15e8-4aae-93d8-cfa8da752b47" target="_blank" rel="noopener">
+        <div class="cert-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">Google Cloud</div>
+          <div class="cert-title">Professional Data Engineer</div>
+          <span class="cert-link">View credential →</span>
+        </div>
+      </a>
+
+      <a class="cert-card" href="https://www.credly.com/badges/25e9cf19-e433-474d-b6d6-ca6c4d5d68e3" target="_blank" rel="noopener">
+        <div class="cert-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">Google Cloud</div>
+          <div class="cert-title">Professional Cloud Database Engineer</div>
+          <span class="cert-link">View credential →</span>
+        </div>
+      </a>
+
+      <a class="cert-card" href="https://www.credly.com/earner/earned/badge/d70f575d-0fe8-4f3e-9ecb-3634fc760426" target="_blank" rel="noopener">
+        <div class="cert-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">Google Cloud</div>
+          <div class="cert-title">Professional Cloud Architect</div>
+          <span class="cert-link">View credential →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
   <section id="edu-lang">
-    <div class="sec-head"><span class="sec-num">05</span><h2>Education &amp; Languages</h2></div>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Education &amp; Languages</h2></div>
     <div class="two-col">
       <div>
         <div class="edu-item">
