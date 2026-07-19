@@ -83,7 +83,7 @@
     font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim);
     text-align:center; margin-top:10px; letter-spacing:0.04em;
   }
-  svg.lineage{display:block; width:100%; height:auto; min-width:640px;}
+  svg.lineage{display:block; width:100%; height:auto; min-width:780px;}
   .node-box{fill:var(--surface); stroke:var(--line); stroke-width:1.2;}
   .node-box.final{fill:var(--copper-dim); stroke:var(--copper);}
   .node-label{font-family:'IBM Plex Mono', monospace; font-size:12px; fill:var(--text);}
@@ -262,7 +262,7 @@
     </div>
 
     <div class="lineage-wrap">
-      <svg class="lineage" viewBox="0 0 900 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data lineage from raw data to business decision">
+      <svg class="lineage" viewBox="0 0 1120 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data lineage from raw data to business decision to measuring adoption">
         <!-- edges -->
         <path class="edge" d="M120,65 H210"/>
         <path class="edge-flow" d="M120,65 H210"/>
@@ -272,6 +272,8 @@
         <path class="edge-flow" d="M520,65 H610" style="animation-delay:.6s"/>
         <path class="edge" d="M720,65 H790"/>
         <path class="edge-flow" d="M720,65 H790" style="animation-delay:.9s"/>
+        <path class="edge" d="M890,65 H980"/>
+        <path class="edge-flow" d="M890,65 H980" style="animation-delay:1.2s"/>
 
         <!-- node 1 -->
         <rect class="node-box" x="10" y="35" width="110" height="60" rx="6"/>
@@ -297,8 +299,13 @@
         <rect class="node-box final" x="790" y="30" width="100" height="70" rx="6"/>
         <text class="node-label final" x="840" y="58" text-anchor="middle">Business</text>
         <text class="node-label final" x="840" y="74" text-anchor="middle">decision</text>
+
+        <!-- node 6 : new final -->
+        <rect class="node-box final" x="980" y="30" width="130" height="70" rx="6"/>
+        <text class="node-label final" x="1045" y="58" text-anchor="middle">Measure</text>
+        <text class="node-label final" x="1045" y="74" text-anchor="middle">adoption</text>
       </svg>
-      <p class="lineage-caption">/// where the pipeline is supposed to end</p>
+      <p class="lineage-caption">/// where the pipeline is supposed to end — then prove it landed</p>
     </div>
   </header>
 
